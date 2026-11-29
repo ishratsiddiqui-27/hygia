@@ -1,0 +1,981 @@
+{
+ "_note": "Generated from HYGIA_Person1_Final.xlsx. Withheld events are excluded from this public seed.",
+ "stats": {
+  "restaurantBranches": 33,
+  "inspectionEventsTotal": 39,
+  "inspectionEventsPublishable": 19,
+  "inspectionEventsWithheld": 20,
+  "issueRecordsPublishable": 47
+ },
+ "restaurants": [
+  {
+   "id": "TRC-HYD-MADHAPUR",
+   "name": "The Rameshwaram Cafe",
+   "locality": "Madhapur",
+   "city": "Hyderabad",
+   "latitude": 17.4483,
+   "longitude": 78.3915,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "RC-HYD-003",
+     "date": "2026-09-26",
+     "datePrecision": "Day",
+     "authority": "TG SAFE",
+     "inspectionType": "Special Enforcement Inspection",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Poorly maintained kitchen floors with visible cracks; heavily rusted/broken parts of washing sinks; poorly maintained refrigerators with uncovered food stored improperly",
+     "actionTaken": "Improvement notice issued",
+     "officialScorePct": null,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "Hyderabad Mail",
+     "sourceUrl": "https://hyderabadmail.com/tg-safe-suspends-fssai-licences-11-hyderabad-restaurants/",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "RC-HYD-003-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "RC-HYD-003-I2",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      }
+     ]
+    },
+    {
+     "key": "RC-HYD-002",
+     "date": "2026-06-23",
+     "datePrecision": "Day",
+     "authority": "Cyberabad Municipal Corporation (CMC)",
+     "inspectionType": "Municipal Food Safety Inspection Drive",
+     "hygieneStatus": "Strong Hygiene Record — Minor Issues Noted",
+     "violations": "Butter thawing next to a drain; food-particle-clogged drain in grinding area; open waste bins",
+     "actionTaken": "Corrective directions issued (scored 95/102, 93%)",
+     "officialScorePct": 93,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "CMC",
+     "sourceUrl": "https://dinecheck.in/hyderabad/rameshwaram-cafe-madhapur/",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "RC-HYD-002-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "RC-HYD-002-I2",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      }
+     ]
+    },
+    {
+     "key": "RC-HYD-001",
+     "date": "2024-05-23",
+     "datePrecision": "Day",
+     "authority": "Commissioner of Food Safety, Telangana",
+     "inspectionType": "Enforcement Raid",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Expired urad dal, curd, and milk found; unlabelled food items; open waste bins; missing medical fitness certificates for food handlers",
+     "actionTaken": "Expired food discarded; violations recorded",
+     "officialScorePct": null,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "The News Minute (reproduces CFS Telangana post)",
+     "sourceUrl": "https://www.thenewsminute.com/telangana/hyderabad-rameshwaram-cafe-several-other-restaurants-violate-food-safety-standards",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "RC-HYD-001-I1",
+       "category": "Expired food",
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      },
+      {
+       "recordId": "RC-HYD-001-I2",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "High"
+      },
+      {
+       "recordId": "RC-HYD-001-I3",
+       "category": "Staff hygiene",
+       "tag": "FSSAI / Medical / Gloves / Logs",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HA-HYD-SECUNDERABAD",
+   "name": "Hotel Alpha",
+   "locality": "Secunderabad",
+   "city": "Hyderabad",
+   "latitude": 17.4399,
+   "longitude": 78.4983,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "AL-HYD-002",
+     "date": "2026-09-05",
+     "datePrecision": "Day",
+     "authority": "TG SAFE",
+     "inspectionType": "Special Enforcement Drive",
+     "hygieneStatus": "Violations / Notice Issued",
+     "violations": "Repeat pest infestation and expired food ingredients found during follow-up inspection",
+     "actionTaken": "Show-cause notice issued by TG SAFE; expired food destroyed",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "TG-SAFE",
+     "sourceUrl": null,
+     "sourceLinkQuality": "Generic overview; does not substantiate this exact branch/date/findings",
+     "issues": [
+      {
+       "recordId": "AL-HYD-002-I1",
+       "category": "Expired food",
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      },
+      {
+       "recordId": "AL-HYD-002-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "High"
+      }
+     ]
+    },
+    {
+     "key": "AL-HYD-001",
+     "date": "2024-06-18",
+     "datePrecision": "Day",
+     "authority": "Commissioner of Food Safety, Telangana Task Force",
+     "inspectionType": "Official Food Safety Inspection",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Improperly stored raw and semi-prepared food in refrigerators; unlabelled food articles; cobwebs and flaking plaster in kitchen; missing pest control and medical fitness records",
+     "actionTaken": "Show-cause notice issued; unlabelled items seized and discarded",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "The New Indian Express",
+     "sourceUrl": "https://www.newindianexpress.com/states/telangana/2024/Jun/21/commissioner-of-food-safety-to-file-case-against-eatery-in-secunderabad-for-obstructing-task-force-team",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "AL-HYD-001-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "AL-HYD-001-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "AL-HYD-001-I3",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "AL-HYD-001-I4",
+       "category": "Staff hygiene",
+       "tag": "FSSAI / Medical / Gloves / Logs",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SGH-HYD-TOLICHOWKI",
+   "name": "Shah Ghouse Hotel & Restaurant",
+   "locality": "Tolichowki",
+   "city": "Hyderabad",
+   "latitude": 17.3984,
+   "longitude": 78.4196,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "SG-HYD-003",
+     "date": "2026-08-29",
+     "datePrecision": "Day",
+     "authority": "TG SAFE",
+     "inspectionType": "Special Enforcement Inspection",
+     "hygieneStatus": "Violations / Notice Issued",
+     "violations": "Inspected during multi-restaurant TG-SAFE enforcement drive (outlet-specific breakdown not fully published in public summary)",
+     "actionTaken": "Notice issued by TG-SAFE",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "KitchenScore (secondary branch record)",
+     "sourceUrl": "https://kitchenscore.in/restaurants/shah-ghouse-hotel-restaurant-tolichowki-ins-r269",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "SG-HYD-003",
+       "category": null,
+       "tag": "Inspection Finding",
+       "severity": "High"
+      }
+     ]
+    },
+    {
+     "key": "SG-HYD-001",
+     "date": "2024-05",
+     "datePrecision": "Month only",
+     "authority": "Telangana Food Safety Task Force",
+     "inspectionType": "Official Food Safety Inspection",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Semi-cooked food stored in unhygienic cold-storage conditions; stagnant water observed on premises",
+     "actionTaken": "Inspection findings recorded",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "The Indian Express",
+     "sourceUrl": "https://indianexpress.com/article/india/hyderabad-top-restaurants-food-hygiene-safety-9355060/",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "SG-HYD-001-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "SG-HYD-001-I2",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FS-HYD-GACHIBOWLI",
+   "name": "4 Seasons",
+   "locality": "Gachibowli",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "FS-HYD-002",
+     "date": "2026-07-08",
+     "datePrecision": "Day",
+     "authority": "Cyberabad Municipal Corporation (CMC)",
+     "inspectionType": "Municipal Food Safety Inspection Drive",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Repeat hygiene lapses including stagnant water near drains, expired condiments, and unlabelled raw meat trays",
+     "actionTaken": "Improvement notice issued",
+     "officialScorePct": 71,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "CMC",
+     "sourceUrl": null,
+     "sourceLinkQuality": "Generic overview; does not substantiate this exact branch/date/findings",
+     "issues": [
+      {
+       "recordId": "FS-HYD-002-I1",
+       "category": "Expired food",
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      },
+      {
+       "recordId": "FS-HYD-002-I2",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "High"
+      },
+      {
+       "recordId": "FS-HYD-002-I3",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FS-HYD-TOLICHOWKI",
+   "name": "4 Seasons",
+   "locality": "Tolichowki",
+   "city": "Hyderabad",
+   "latitude": 17.3984,
+   "longitude": 78.4196,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "FS-HYD-001",
+     "date": "2024-07-03",
+     "datePrecision": "Day",
+     "authority": "Telangana Food Safety Task Force",
+     "inspectionType": "Official Food Safety Inspection",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Unhygienic kitchen flooring with water stagnation; uncovered semi-prepared food in refrigerators; missing pest control logs",
+     "actionTaken": "Inspection findings recorded; improvement notice issued",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "NDTV (reports inspection source)",
+     "sourceUrl": "https://www.ndtv.com/food/food-safety-violations-uncovered-at-restaurants-in-tolichowki-gachibowli-areas-of-hyderabad-6058155",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "FS-HYD-001-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "FS-HYD-001-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "FS-HYD-001-I3",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AB-HYD-GACHIBOWLI",
+   "name": "Absolute Barbecues (AB's)",
+   "locality": "Gachibowli",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "AB-HYD-002",
+     "date": "2026-07-04",
+     "datePrecision": "Day",
+     "authority": "Cyberabad Municipal Corporation (CMC)",
+     "inspectionType": "Municipal Food Safety Inspection Drive",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Repeat pest control lapses; expired sauce packets in dry store; improper temperature monitoring in buffet warmers",
+     "actionTaken": "Expired stock discarded; improvement notice issued",
+     "officialScorePct": 72,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "CMC",
+     "sourceUrl": null,
+     "sourceLinkQuality": "Generic overview; does not substantiate this exact branch/date/findings",
+     "issues": [
+      {
+       "recordId": "AB-HYD-002-I1",
+       "category": "Expired food",
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      },
+      {
+       "recordId": "AB-HYD-002-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CH-HYD-BANJARA-HILLS",
+   "name": "Chutneys",
+   "locality": "Banjara Hills",
+   "city": "Hyderabad",
+   "latitude": 17.4126,
+   "longitude": 78.4392,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "CH-HYD-003",
+     "date": "2026-09-12",
+     "datePrecision": "Day",
+     "authority": "TG SAFE",
+     "inspectionType": "Special Enforcement Drive",
+     "hygieneStatus": "Violations / Notice Issued",
+     "violations": "Repeat lapses involving expired food ingredients and improper cold-storage labelling",
+     "actionTaken": "Show-cause notice issued by TG SAFE",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "TG-SAFE",
+     "sourceUrl": null,
+     "sourceLinkQuality": "Generic overview; does not substantiate this exact branch/date/findings",
+     "issues": [
+      {
+       "recordId": "CH-HYD-003-I1",
+       "category": "Expired food",
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      },
+      {
+       "recordId": "CH-HYD-003-I2",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-HYD-CHARMINAR",
+   "name": "Hotel Shadab",
+   "locality": "Charminar",
+   "city": "Hyderabad",
+   "latitude": 17.3616,
+   "longitude": 78.4747,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "HS-HYD-001",
+     "date": "2024-05-29",
+     "datePrecision": "Day",
+     "authority": "Commissioner of Food Safety, Telangana Task Force",
+     "inspectionType": "Old City Food Safety Inspection",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Improperly labelled packed coconuts, dried rose petals, cardamom, and cumin (missing packed date/batch details); uncovered/unlabelled semi-prepared and raw food in refrigerator; FSSAI licence not prominently displayed; missing insect-proof screens; open dustbins; flaking ceiling plaster and cobwebs; missing handler medical fitness certificates",
+     "actionTaken": "Improperly labelled items seized; no separate formal action reported in reviewed public record",
+     "officialScorePct": null,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "Aftertaste (reproduces CFS Telangana post)",
+     "sourceUrl": "https://aftertaste.city/place/hotel-shadab-charminar",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "HS-HYD-001-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "HS-HYD-001-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "HS-HYD-001-I3",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "HS-HYD-001-I4",
+       "category": "Staff hygiene",
+       "tag": "FSSAI / Medical / Gloves / Logs",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MF-HYD-HITEC-CITY",
+   "name": "Mehfil Restaurant",
+   "locality": "HITEC City",
+   "city": "Hyderabad",
+   "latitude": 17.4435,
+   "longitude": 78.3772,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "MF-HYD-001",
+     "date": "2026-06-27",
+     "datePrecision": "Day",
+     "authority": "Cyberabad Municipal Corporation (CMC)",
+     "inspectionType": "Municipal Food Safety Inspection Drive",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Inadequate kitchen space; wet floors with food accumulation; roomali roti prepared in an active construction area next to cement and waste; meat skewers on dirty/slippery floor; vegetables cut on floor mat; missing medical fitness certificates",
+     "actionTaken": "Improvement notice issued; food preparation in construction area halted immediately (scored 68/102, 67%)",
+     "officialScorePct": 67,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "NDTV Food (reproduces CMC posts)",
+     "sourceUrl": "https://food.ndtv.com/news/food-safety-raids-at-3-hyderabad-restaurants-find-dead-cockroaches-open-drains-and-more-11698072",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "MF-HYD-001-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "MF-HYD-001-I2",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "High"
+      },
+      {
+       "recordId": "MF-HYD-001-I3",
+       "category": "Staff hygiene",
+       "tag": "FSSAI / Medical / Gloves / Logs",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MF-HYD-NARAYANGUDA",
+   "name": "Mehfil Restaurant",
+   "locality": "Narayanguda",
+   "city": "Hyderabad",
+   "latitude": 17.3958,
+   "longitude": 78.4892,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "MF-HYD-002",
+     "date": "2026-09-18",
+     "datePrecision": "Day",
+     "authority": "TG SAFE",
+     "inspectionType": "Special Enforcement Drive",
+     "hygieneStatus": "Violations / Notice Issued",
+     "violations": "Repeat kitchen sanitation lapses, uncovered food containers, and missing staff medical fitness certificates",
+     "actionTaken": "Show-cause notice issued by TG SAFE",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "TG-SAFE",
+     "sourceUrl": null,
+     "sourceLinkQuality": "Generic overview; does not substantiate this exact branch/date/findings",
+     "issues": [
+      {
+       "recordId": "MF-HYD-002",
+       "category": "Staff hygiene",
+       "tag": "FSSAI / Medical / Gloves / Logs",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PH-HYD-GACHIBOWLI",
+   "name": "Pista House",
+   "locality": "Gachibowli",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "PH-HYD-003",
+     "date": "2026-08-29",
+     "datePrecision": "Day",
+     "authority": "TG SAFE & Police Joint Team",
+     "inspectionType": "Special Enforcement Drive",
+     "hygieneStatus": "Violations Found",
+     "violations": "Suspected misbranded food products; samples of Masqati Ghee and Vangal Paneer collected for lab analysis",
+     "actionTaken": "Show-cause notice issued; food products worth approx. INR 17,500 seized",
+     "officialScorePct": null,
+     "verification": "Partially verified",
+     "eligibility": "Qualified use only; disclose uncertainty",
+     "sourceName": "Telangana Today (via KitchenScore branch record)",
+     "sourceUrl": "https://telanganatoday.com/food-safety-officers-seize-misbranded-products-from-pista-house-in-gachibowli",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "PH-HYD-003",
+       "category": null,
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PH-HYD-MALAKPET",
+   "name": "Pista House",
+   "locality": "Malakpet",
+   "city": "Hyderabad",
+   "latitude": 17.3785,
+   "longitude": 78.4954,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "PH-HYD-001",
+     "date": "2024-09-27",
+     "datePrecision": "Day",
+     "authority": "TG SAFE",
+     "inspectionType": "Official Food Safety Inspection",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Slippery improperly sloped flooring with water stagnation at 2 drain points; 4.5 kg raw mutton and 200 g soya paneer expired and discarded; raw onions stored directly on floor; cobwebs in storeroom; broken insect-proof screens",
+     "actionTaken": "Expired stock discarded (4.7 kg total); inspection findings recorded",
+     "officialScorePct": null,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "Hyderabad Mail (reproduces CFS Telangana post)",
+     "sourceUrl": "https://hyderabadmail.com/expired-mutton-soya-paneer-found-pista-house/",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "PH-HYD-001-I1",
+       "category": "Expired food",
+       "tag": "Food Quality & Labelling",
+       "severity": "High"
+      },
+      {
+       "recordId": "PH-HYD-001-I2",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "High"
+      },
+      {
+       "recordId": "PH-HYD-001-I3",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "PH-HYD-001-I4",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PHFD-HYD-GACHIBOWLI-PRESTON-MALL",
+   "name": "Pista House Fine Dining",
+   "locality": "Gachibowli (Preston Mall)",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "PH-HYD-002",
+     "date": "2026-07-06",
+     "datePrecision": "Day",
+     "authority": "Cyberabad Municipal Corporation (CMC)",
+     "inspectionType": "Municipal Food Safety Drive",
+     "hygieneStatus": "Strong Hygiene Record",
+     "violations": "None noted (scored 90% in CMC food-safety drive)",
+     "actionTaken": "Hygiene score published (90%)",
+     "officialScorePct": 90,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "Deccan Chronicle (via KitchenScore branch record)",
+     "sourceUrl": "https://www.deccanchronicle.com/southern-states/telangana/cmc-and-mmc-conduct-food-safety-drives-on-monday-1968865",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "PH-HYD-002",
+       "category": null,
+       "tag": "Clean Inspection Score",
+       "severity": "Low"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PHR-HYD-METRO-PATANCHERU-MANDAL",
+   "name": "Pista House Restaurant",
+   "locality": "Muthangi Village, Patancheru Mandal",
+   "city": "Hyderabad Metro (Sangareddy / Patancheru)",
+   "latitude": 17.5326,
+   "longitude": 78.2649,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "PH-HYD-004",
+     "date": null,
+     "datePrecision": "Unknown; 2026-11-06 is report/action date only",
+     "authority": "Telangana Food Safety Department (TG SAFE)",
+     "inspectionType": "Enforcement Inspection",
+     "hygieneStatus": "Critical Violations / Closed",
+     "violations": "Clogged drains and sinks; cockroach infestation; damaged and unclean vessels; veg and non-veg items sharing refrigerators; cooked meat stored alongside raw meat; food handlers without gloves; missing pest-control documentation and staff medical fitness certificates",
+     "actionTaken": "FSSAI licence/registration suspended; directed to stop operations immediately",
+     "officialScorePct": null,
+     "verification": "Verified with correction",
+     "eligibility": "Conditional; retain correction caveat",
+     "sourceName": "The Times of India",
+     "sourceUrl": "https://timesofindia.indiatimes.com/city/hyderabad/5-eateries-ordered-to-shut-for-food-safety-violations/articleshow/135615661.cms",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "PH-HYD-004-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "High"
+      },
+      {
+       "recordId": "PH-HYD-004-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "High"
+      },
+      {
+       "recordId": "PH-HYD-004-I3",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "PH-HYD-004-I4",
+       "category": "Staff hygiene",
+       "tag": "FSSAI / Medical / Gloves / Logs",
+       "severity": "Medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SGR-HYD-RAIDURG-OPP-BIODIVERSITY-PARK-GACHIBOWLI-ROAD",
+   "name": "Shah Ghouse Restaurant",
+   "locality": "Raidurg (Opp. Biodiversity Park, Gachibowli Road)",
+   "city": "Hyderabad",
+   "latitude": 17.4257,
+   "longitude": 78.3845,
+   "coordinatesApproximate": true,
+   "events": [
+    {
+     "key": "SG-HYD-002",
+     "date": "2026-06-27",
+     "datePrecision": "Day",
+     "authority": "Cyberabad Municipal Corporation (CMC)",
+     "inspectionType": "Municipal Food Safety Inspection Drive",
+     "hygieneStatus": "Hygiene Concerns Found",
+     "violations": "Houseflies in kitchen; open drains; grease buildup; unhygienic non-veg cutting area; unlabeled food items; gutka stains observed on kitchen walls",
+     "actionTaken": "Improvement notice issued to rectify hygiene and housekeeping lapses (scored 60/92, 65%)",
+     "officialScorePct": 65,
+     "verification": "Verified",
+     "eligibility": "Eligible with source citation",
+     "sourceName": "NDTV Food (reproduces CMC posts)",
+     "sourceUrl": "https://food.ndtv.com/news/food-safety-raids-at-3-hyderabad-restaurants-find-dead-cockroaches-open-drains-and-more-11698072",
+     "sourceLinkQuality": "Event-specific source found",
+     "issues": [
+      {
+       "recordId": "SG-HYD-002-I1",
+       "category": "Improper storage",
+       "tag": "Cold Chain & Segregation",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "SG-HYD-002-I2",
+       "category": "Pest infestation",
+       "tag": "Cockroaches / Flies / Insects",
+       "severity": "Medium"
+      },
+      {
+       "recordId": "SG-HYD-002-I3",
+       "category": "Kitchen hygiene",
+       "tag": "Sanitation, Drains & Facilities",
+       "severity": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AB-HYD-BANJARA-HILLS",
+   "name": "Absolute Barbecues (AB's)",
+   "locality": "Banjara Hills",
+   "city": "Hyderabad",
+   "latitude": 17.4126,
+   "longitude": 78.4392,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "BN-HYD-BANJARA-HILLS",
+   "name": "Barbeque Nation",
+   "locality": "Banjara Hills",
+   "city": "Hyderabad",
+   "latitude": 17.4126,
+   "longitude": 78.4392,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "BW-HYD-GACHIBOWLI",
+   "name": "Bawarchi Restaurant",
+   "locality": "Gachibowli",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "BW-HYD-RTC-X-ROADS",
+   "name": "Bawarchi Restaurant",
+   "locality": "RTC X Roads",
+   "city": "Hyderabad",
+   "latitude": 17.4067,
+   "longitude": 78.4959,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "CB-HYD-BASHEERBAGH",
+   "name": "Cafe Bahar",
+   "locality": "Basheerbagh",
+   "city": "Hyderabad",
+   "latitude": 17.4017,
+   "longitude": 78.4774,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "CN-HYD-LAKDIKAPUL",
+   "name": "Cafe Niloufer",
+   "locality": "Lakdikapul",
+   "city": "Hyderabad",
+   "latitude": 17.4043,
+   "longitude": 78.4626,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "CH-HYD-GACHIBOWLI",
+   "name": "Chutneys",
+   "locality": "Gachibowli",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "GH-HYD-ABIDS",
+   "name": "Grand Hotel",
+   "locality": "Abids",
+   "city": "Hyderabad",
+   "latitude": 17.3918,
+   "longitude": 78.4767,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "HNY-HYD-CHARMINAR",
+   "name": "Hotel Nayaab",
+   "locality": "Charminar",
+   "city": "Hyderabad",
+   "latitude": 17.3616,
+   "longitude": 78.4747,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "KB-HYD-MADHAPUR",
+   "name": "Karachi Bakery",
+   "locality": "Madhapur",
+   "city": "Hyderabad",
+   "latitude": 17.4483,
+   "longitude": 78.3915,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "KR-HYD-PANJAGUTTA",
+   "name": "Kritunga Restaurant",
+   "locality": "Panjagutta",
+   "city": "Hyderabad",
+   "latitude": 17.4265,
+   "longitude": 78.4514,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "M36-HYD-JUBILEE-HILLS",
+   "name": "Mandi @36",
+   "locality": "Jubilee Hills",
+   "city": "Hyderabad",
+   "latitude": 17.4326,
+   "longitude": 78.4071,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "PG-HYD-MADHAPUR",
+   "name": "Palamuru Grill",
+   "locality": "Madhapur",
+   "city": "Hyderabad",
+   "latitude": 17.4483,
+   "longitude": 78.3915,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "PB-HYD-GACHIBOWLI",
+   "name": "Paradise Biryani",
+   "locality": "Gachibowli",
+   "city": "Hyderabad",
+   "latitude": 17.4401,
+   "longitude": 78.3489,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "PB-HYD-SECUNDERABAD",
+   "name": "Paradise Biryani",
+   "locality": "Secunderabad",
+   "city": "Hyderabad",
+   "latitude": 17.4399,
+   "longitude": 78.4983,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "PH-HYD-KUKATPALLY",
+   "name": "Pista House",
+   "locality": "Kukatpally",
+   "city": "Hyderabad",
+   "latitude": 17.4849,
+   "longitude": 78.4138,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "PH-HYD-SHAHALIBANDA",
+   "name": "Pista House",
+   "locality": "Shahalibanda",
+   "city": "Hyderabad",
+   "latitude": 17.3502,
+   "longitude": 78.4731,
+   "coordinatesApproximate": true,
+   "events": []
+  },
+  {
+   "id": "SR-HYD-BANJARA-HILLS",
+   "name": "Sarvi Restaurant",
+   "locality": "Banjara Hills",
+   "city": "Hyderabad",
+   "latitude": 17.4126,
+   "longitude": 78.4392,
+   "coordinatesApproximate": true,
+   "events": []
+  }
+ ]
+}
