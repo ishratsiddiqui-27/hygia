@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "HYGIA Food Safety Intelligence",
+  "version": "1.2.0",
+  "description": "Explore inspection based food safety information and report concerns.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.google.com/maps*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background/service_worker.js", "type": "module" },
+  "action": { "default_title": "HYGIA", "default_popup": "popup/popup.html" },
+  "options_page": "options/options.html",
+  "content_scripts": [{
+    "matches": ["https://www.google.com/maps*"],
+    "js": ["content/google_maps_content.js"],
+    "css": ["content/google_maps_content.css"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' http: https:;"
+  }
+}

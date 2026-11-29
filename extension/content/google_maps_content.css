@@ -1,0 +1,68 @@
+#hygia-maps-overlay-root,
+#hygia-maps-overlay-root * { box-sizing: border-box; }
+#hygia-maps-overlay-root { all: initial; color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+#hygia-maps-overlay-root .hygia-maps-launch { position: fixed; z-index: 2147483000; right: 22px; bottom: 28px; display: flex; align-items: center; gap: 9px; border: 1px solid #2c837c; border-radius: 999px; padding: 10px 15px 10px 10px; background: #102b35; color: #f5fbfc; box-shadow: 0 8px 28px #07121880; font: 700 13px/1 system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; }
+#hygia-maps-overlay-root .hygia-maps-launch:hover { background: #173c46; transform: translateY(-1px); }
+#hygia-maps-overlay-root .hygia-maps-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; color: #062322; background: linear-gradient(145deg,#70e1c2,#31aa9d); font-size: 17px; font-weight: 900; }
+#hygia-maps-overlay-root .hygia-maps-panel { position: fixed; z-index: 2147483001; top: 14px; right: 14px; bottom: 14px; width: min(420px, calc(100vw - 28px)); max-height: calc(100vh - 28px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #23424a; border-radius: 18px; background: #0b151b; color: #eef5f5; box-shadow: 0 16px 60px #0009; font: 14px/1.45 system-ui, sans-serif; }
+#hygia-maps-overlay-root .hygia-maps-panel[hidden] { display: none; }
+#hygia-maps-overlay-root .hygia-maps-header { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #1c3036; }
+#hygia-maps-overlay-root .hygia-maps-brand { display: flex; gap: 10px; align-items: center; }
+#hygia-maps-overlay-root .hygia-maps-brand b { display: block; font-size: 15px; letter-spacing: .12em; }
+#hygia-maps-overlay-root .hygia-maps-brand small { display: block; margin-top: 2px; color: #88a2a4; font-size: 9px; letter-spacing: .12em; }
+#hygia-maps-overlay-root .hygia-maps-close { width: 34px; height: 34px; border: 1px solid #284047; border-radius: 10px; background: #122128; color: #d5e5e5; font: 24px/1 system-ui; cursor: pointer; }
+#hygia-maps-overlay-root .hygia-maps-notice { flex: 0 0 auto; margin: 12px 16px 0; border: 1px solid #254a48; border-radius: 10px; padding: 9px 11px; background: #102521; color: #a8d8c9; font-size: 11px; }
+#hygia-maps-overlay-root .hygia-maps-search-wrap { flex: 0 0 auto; display: block; padding: 14px 16px 10px; color: #a9bdc0; font-size: 11px; font-weight: 650; }
+#hygia-maps-overlay-root .hygia-maps-search { width: 100%; margin-top: 7px; border: 1px solid #294149; border-radius: 10px; padding: 11px 12px; background: #101f26; color: #f0f7f7; font: 13px system-ui, sans-serif; outline: none; }
+#hygia-maps-overlay-root .hygia-maps-search:focus { border-color: #42b8a7; box-shadow: 0 0 0 3px #42b8a722; }
+#hygia-maps-overlay-root .hygia-maps-results { flex: 0 1 auto; min-height: 72px; max-height: 32vh; overflow: auto; margin: 0 10px; }
+#hygia-maps-overlay-root .hygia-maps-state { margin: 8px; border-radius: 10px; padding: 13px; background: #101e24; color: #a9b9bc; font-size: 12px; }
+#hygia-maps-overlay-root .hygia-maps-state.error { color: #ffb7aa; background: #2b191a; }
+#hygia-maps-overlay-root .hygia-maps-state.empty { color: #c0cdcf; }
+#hygia-maps-overlay-root .hygia-maps-result-list { display: grid; gap: 5px; }
+#hygia-maps-overlay-root .hygia-maps-result { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid transparent; border-radius: 10px; padding: 9px 10px; background: #101d23; color: #edf5f5; text-align: left; cursor: pointer; }
+#hygia-maps-overlay-root .hygia-maps-result:hover { border-color: #2b6560; background: #14272c; }
+#hygia-maps-overlay-root .hygia-maps-result-copy { min-width: 0; display: grid; gap: 2px; }
+#hygia-maps-overlay-root .hygia-maps-result-copy b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+#hygia-maps-overlay-root .hygia-maps-result-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #91a7aa; font-size: 10px; }
+#hygia-maps-overlay-root .hygia-maps-badge { flex: 0 0 auto; min-width: 48px; border-radius: 8px; padding: 6px; color: white; text-align: center; font-size: 11px; font-weight: 750; }
+#hygia-maps-overlay-root .critical { background: #9e2935; color: #ffe4e5; }
+#hygia-maps-overlay-root .high { background: #a84d1d; color: #ffebdc; }
+#hygia-maps-overlay-root .moderate { background: #8b6713; color: #fff3c4; }
+#hygia-maps-overlay-root .low { background: #176b50; color: #d8ffec; }
+#hygia-maps-overlay-root .unknown { background: #34464b; color: #d6e1e2; }
+#hygia-maps-overlay-root .hygia-maps-profile { flex: 1 1 auto; min-height: 0; overflow: auto; margin: 8px 10px 0; padding: 4px 6px 16px; border-top: 1px solid #1e333a; scroll-behavior: smooth; }
+#hygia-maps-overlay-root .hygia-maps-profile[hidden] { display: none; }
+#hygia-maps-overlay-root .hygia-maps-profile-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 2px; }
+#hygia-maps-overlay-root .hygia-maps-profile-name { min-width: 0; }
+#hygia-maps-overlay-root .hygia-maps-profile-name h2 { margin: 0; font-size: 17px; line-height: 1.2; }
+#hygia-maps-overlay-root .hygia-maps-profile-name p { margin: 5px 0 0; color: #9bb0b3; font-size: 11px; }
+#hygia-maps-overlay-root .hygia-maps-risk-summary { flex: 0 0 auto; display: grid; justify-items: end; gap: 4px; }
+#hygia-maps-overlay-root .hygia-maps-score { font-size: 23px; line-height: 1; }
+#hygia-maps-overlay-root .hygia-maps-risk-label { border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 750; }
+#hygia-maps-overlay-root .hygia-maps-risk-summary small { color: #91a6a9; font-size: 9px; }
+#hygia-maps-overlay-root .hygia-maps-section { margin: 11px 0; border: 1px solid #20353b; border-radius: 11px; padding: 11px; background: #0e1b21; }
+#hygia-maps-overlay-root .hygia-maps-section h3 { margin: 0 0 9px; color: #d8e7e7; font-size: 11px; letter-spacing: .04em; }
+#hygia-maps-overlay-root .hygia-maps-coverage { margin: 0 0 4px; color: #53d0b2; font-size: 21px; font-weight: 750; }
+#hygia-maps-overlay-root .hygia-maps-muted { margin: 5px 0; color: #9aadb0; font-size: 10px; line-height: 1.5; }
+#hygia-maps-overlay-root .hygia-maps-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#hygia-maps-overlay-root .hygia-maps-category { min-width: 0; display: grid; gap: 4px; border: 1px solid #1c3338; border-radius: 8px; padding: 8px; background: #101f24; }
+#hygia-maps-overlay-root .hygia-maps-category span { color: #a9babc; font-size: 9px; line-height: 1.3; }
+#hygia-maps-overlay-root .hygia-maps-category b { color: #e8f2f2; font-size: 11px; }
+#hygia-maps-overlay-root .hygia-maps-category b.hygia-maps-unavailable { color: #95a6a8; font-size: 10px; }
+#hygia-maps-overlay-root .hygia-maps-list { margin: 0; padding-left: 16px; color: #d4e2e2; font-size: 10px; }
+#hygia-maps-overlay-root .hygia-maps-list li + li { margin-top: 5px; }
+#hygia-maps-overlay-root .hygia-maps-inspection { display: grid; gap: 4px; border-top: 1px solid #203238; padding: 9px 0; }
+#hygia-maps-overlay-root .hygia-maps-inspection:first-of-type { border-top: 0; padding-top: 0; }
+#hygia-maps-overlay-root .hygia-maps-inspection b { color: #e2eded; font-size: 10px; }
+#hygia-maps-overlay-root .hygia-maps-inspection small { color: #66cdb0; font-size: 9px; }
+#hygia-maps-overlay-root .hygia-maps-inspection p { margin: 2px 0; color: #d0dcdc; font-size: 10px; }
+#hygia-maps-overlay-root .hygia-maps-inspection p.hygia-maps-muted { color: #9aadb0; }
+#hygia-maps-overlay-root .hygia-maps-source { color: #63d4b9; font-size: 10px; text-decoration: none; }
+#hygia-maps-overlay-root .hygia-maps-full-profile { width: 100%; margin: 7px 0 5px; border: 1px solid #287b70; border-radius: 9px; padding: 10px; background: #10352f; color: #c6fff0; font: 700 11px system-ui, sans-serif; cursor: pointer; }
+#hygia-maps-overlay-root .hygia-maps-full-profile:hover { background: #17483f; }
+#hygia-maps-overlay-root .hygia-maps-footer { flex: 0 0 auto; padding: 9px 14px 12px; border-top: 1px solid #1c3036; color: #789094; font-size: 9px; text-align: center; }
+@media (max-width: 520px) {
+  #hygia-maps-overlay-root .hygia-maps-launch { right: 12px; bottom: 16px; }
+  #hygia-maps-overlay-root .hygia-maps-panel { top: 7px; right: 7px; bottom: 7px; width: calc(100vw - 14px); max-height: calc(100vh - 14px); }
+}

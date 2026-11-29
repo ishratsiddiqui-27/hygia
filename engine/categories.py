@@ -66,6 +66,7 @@ MAPPING_RULES: Dict[str, str] = {
     "Staff Medical Fitness": "Staff hygiene",
     "Handler Hygiene": "Staff hygiene",
     "Hygiene Documentation": "Staff hygiene",
+    "Compliance & Staff Hygiene Documentation": "Staff hygiene",
 
     # Water contamination mappings (no dedicated source rows currently)
     # These require explicit evidence and are not auto-mapped

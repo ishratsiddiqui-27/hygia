@@ -30,4 +30,7 @@ def test_score_range_consistency():
     data = response.json()
     assert 0.0 <= data["overall_risk_score"] <= 100.0
     for cat, score in data["category_scores"].items():
-        assert 0.0 <= score <= 100.0
+        if score is not None:
+            assert 0.0 <= score <= 100.0
+        else:
+            assert data["category_evidence"].get(cat) in {"under_review", "no_records"}

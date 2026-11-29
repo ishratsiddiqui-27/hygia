@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>HYGIA</title>
+  <link rel="stylesheet" href="../maps/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../maps/vendor/leaflet.markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="../maps/vendor/leaflet.markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div id="app-root">
+  <header>
+    <div class="brand"><span class="mark">H</span><div><b>HYGIA</b><small>FOOD SAFETY INTELLIGENCE</small></div></div>
+    <button id="settings" aria-label="Open settings">⚙</button>
+  </header>
+  <nav class="tabs" aria-label="HYGIA views">
+    <button id="tab-profile" class="tab active" type="button">Restaurant</button>
+    <button id="tab-map" class="tab" type="button">Map discovery</button>
+  </nav>
+  <main>
+    <section id="profile-view">
+      <label class="search-label" for="search">Find a restaurant</label>
+      <input id="search" type="search" placeholder="Search name or locality" autocomplete="off">
+      <div id="results" class="results" role="listbox"></div>
+      <div id="message" class="message">Connect to HYGIA to view inspection data.</div>
+      <section id="profile" class="hidden">
+        <div class="restaurant-head"><div><p class="eyebrow">RESTAURANT PROFILE</p><h1 id="name"></h1><p id="location" class="muted"></p></div><div id="risk" class="risk"><b id="score">—</b><small id="level">RISK</small></div></div>
+        <div class="card">
+          <div class="section-title"><h2>Risk overview</h2><span id="assessed" class="muted"></span></div>
+          <div id="assessment-note" class="notice hidden"></div>
+          <div class="coverage"><span>Categories with records</span><b id="coverage">—</b></div>
+          <p id="coverage-basis" class="muted"></p><p id="mapping-coverage" class="muted"></p>
+          <div id="score-explanation" class="score-explanation"></div>
+          <div id="categories" class="categories"></div>
+          <h3>Contributing factors</h3><ul id="factors"></ul>
+        </div>
+        <div class="card"><h2>Inspection history</h2><div id="history" class="history"></div></div>
+        <div id="report-card" class="card report">
+          <h2>Report a concern</h2><p class="muted">Reports stay Under Review and do not affect confirmed risk.</p>
+          <textarea id="complaint" maxlength="5000" placeholder="Describe what you observed (10–5000 characters)"></textarea>
+          <div class="report-actions"><span id="nlp-status" class="muted"></span><button id="submit-report" class="primary">Submit report</button></div>
+        </div>
+      </section>
+    </section>
+    <section id="map-view" class="hidden">
+      <div class="map-title"><div><p class="eyebrow">HYDERABAD</p><h1>Restaurant discovery</h1></div><span class="map-live"><i></i> OpenStreetMap</span></div>
+      <p class="muted map-intro">Explore restaurant assessments and a separate connectivity layer for Hyderabad.</p>
+      <div id="map-status" class="map-status">Loading Hyderabad map…</div>
+      <div class="map-toolbar">
+        <div class="layer-modes" role="group" aria-label="Map layers">
+          <button type="button" class="layer-mode" data-mode="food" aria-pressed="false">Food Safety</button>
+          <button type="button" class="layer-mode" data-mode="network" aria-pressed="false">Network Connectivity</button>
+          <button type="button" class="layer-mode active" data-mode="both" aria-pressed="true">Both</button>
+        </div>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="dot low"></i>Low</span><span><i class="dot moderate"></i>Moderate</span><span><i class="dot high"></i>High</span><span><i class="dot critical"></i>Critical</span><span><i class="dot unknown"></i>Insufficient evidence</span><span><i class="connectivity-dot"></i>Network sample</span>
+        </div>
+      </div>
+      <div id="network-notice" class="layer-notice hidden"><b>Illustrative network information</b><span>These sample locations and availability types are simulated for demonstration. No provider, signal strength, source timestamp or live coverage data is configured.</span></div>
+      <div class="map-frame"><div id="map" role="application" aria-label="OpenStreetMap of Hyderabad restaurants"></div><button id="center-hyderabad" class="map-control" type="button">◎ Hyderabad</button></div>
+    </section>
+  </main>
+  <footer><span>Inspection data is informational</span><span>HYGIA • <span id="conn">Offline</span></span></footer>
+</div>
+  <script src="../maps/vendor/leaflet/leaflet.js"></script>
+  <script src="../maps/vendor/leaflet.markercluster/leaflet.markercluster.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

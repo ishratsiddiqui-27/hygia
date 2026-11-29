@@ -426,7 +426,7 @@ class TestCorrectiveActions:
                 issue_severity="High",
                 verification_status="verified",
                 corrective_action_status="completed",
-                corrective_action_date=datetime.date(2026, 10, 1),  # within 90 days of Nov 2024 inspection
+                corrective_action_date=datetime.date(2026, 11, 15),  # within 90 days after inspection
                 repeat_issue_count_90d=0,
                 canonical_category="Improper storage",
                 mapping_status="Mapped",
@@ -434,7 +434,7 @@ class TestCorrectiveActions:
         ]
         score, level, category_scores, metadata = compute_hygia_risk_score(
             issues=issues,
-            inspection_date=datetime.date(2026, 11, 1),  # inspection Nov 2024
+            inspection_date=datetime.date(2026, 11, 1),
         )
         # With corrective action: 25 + 30 (High) - 10 (recent corrective) = 45
         # But there's also no repeat penalty, no pub penalty

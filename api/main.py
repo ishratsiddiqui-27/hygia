@@ -10,14 +10,17 @@ credentials are not configured, with explicit operational status reporting.
 from __future__ import annotations
 
 import datetime
+import json
 import os
+import threading
+import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from supabase import create_client, Client
 
 from engine.risk_engine import (
@@ -36,11 +39,15 @@ app = FastAPI(
     version="1.1.0",
 )
 
-# CORS
+# CORS: origins are configurable for the browser extension and local development.
+_cors_origins = [origin.strip() for origin in os.environ.get(
+    "HYGIA_CORS_ORIGINS",
+    "http://localhost:3000,http://127.0.0.1:3000",
+).split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=_cors_origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -89,8 +96,14 @@ class RiskResponse(BaseModel):
     restaurant_name: str
     overall_risk_score: float
     risk_level: str
-    category_scores: Dict[str, float]
+    category_scores: Dict[str, Optional[float]]
     data_coverage_percent: float
+    assessment_status: str
+    coverage_basis: str
+    mapped_issue_coverage_percent: float
+    category_evidence: Dict[str, str]
+    inspection_age_days: Optional[int]
+    score_components: Dict[str, float]
     main_contributing_factors: List[str]
     assessment_timestamp: str
     total_issues: int
@@ -123,6 +136,39 @@ class AnalyticsOverview(BaseModel):
     coverage_summary: Dict[str, Any]
     backend_mode: str
     supabase_configured: bool
+
+
+class ComplaintPrediction(BaseModel):
+    predicted_category: Optional[str] = Field(default=None, max_length=120)
+    model_confidence: Optional[float] = Field(default=None, ge=0, le=1)
+    prediction_status: Optional[str] = Field(default=None, max_length=100)
+
+
+class ComplaintCreate(BaseModel):
+    restaurant_id: str = Field(min_length=1, max_length=200)
+    complaint_text: str = Field(min_length=10, max_length=5000)
+    prediction: Optional[ComplaintPrediction] = None
+
+
+COMPLAINTS_STORE_PATH = Path(os.environ.get("HYGIA_COMPLAINTS_STORE", "data/complaints_store.json"))
+_complaints_lock = threading.Lock()
+
+
+def _read_complaints() -> List[Dict[str, Any]]:
+    if not COMPLAINTS_STORE_PATH.exists():
+        return []
+    try:
+        value = json.loads(COMPLAINTS_STORE_PATH.read_text(encoding="utf-8"))
+        return value if isinstance(value, list) else []
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Complaint store is unavailable or invalid")
+
+
+def _write_complaints(records: List[Dict[str, Any]]) -> None:
+    COMPLAINTS_STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = COMPLAINTS_STORE_PATH.with_suffix(COMPLAINTS_STORE_PATH.suffix + ".tmp")
+    temporary.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(COMPLAINTS_STORE_PATH)
 
 
 # ── Data Access Layer (Supabase with Excel Fallback) ──────────────────────────
@@ -247,7 +293,11 @@ def _dict_to_inspection_event(row: Dict[str, Any]) -> InspectionEvent:
         inspection_type=str(row.get("inspection_type", "Routine")),
         official_score_pct=float(row.get("official_score_pct", 0.0)) if pd.notna(row.get("official_score_pct")) and row.get("official_score_pct") is not None else 0.0,
         hygiene_status=str(row.get("hygiene_status", "Unknown")),
-        verification_status=str(row.get("verification_status", "verified")),
+        verification_status=(
+            str(row.get("verification_status"))
+            if pd.notna(row.get("verification_status")) and row.get("verification_status")
+            else "unverified"
+        ),
         verified_by=str(row.get("verified_by")) if pd.notna(row.get("verified_by")) and row.get("verified_by") is not None else None,
         evidence_url=str(row.get("evidence_url")) if pd.notna(row.get("evidence_url")) and row.get("evidence_url") is not None else None,
         corrective_action_status=str(row.get("corrective_action_status", "none")),
@@ -260,7 +310,12 @@ def _dict_to_inspection_event(row: Dict[str, Any]) -> InspectionEvent:
     )
 
 
-def _dict_to_issue_record(row: Dict[str, Any], categorized_records: List[Dict[str, Any]]) -> IssueRecord:
+def _dict_to_issue_record(
+    row: Dict[str, Any],
+    categorized_records: List[Dict[str, Any]],
+    default_verification_status: str = "unverified",
+    default_publication_eligibility: str = "eligible",
+) -> IssueRecord:
     rec_id = str(row.get("record_id", ""))
     canonical_cat = None
     map_status = None
@@ -275,17 +330,31 @@ def _dict_to_issue_record(row: Dict[str, Any], categorized_records: List[Dict[st
                 map_status = str(m)
             break
 
+    issue_verification = (
+        str(row.get("verification_status"))
+        if pd.notna(row.get("verification_status")) and row.get("verification_status")
+        else default_verification_status
+    )
+    # A parent inspection that is not verified cannot confer verified status to
+    # its linked issue rows, even if an issue row contains a conflicting value.
+    if default_verification_status.strip().lower() not in {"verified", "confirmed"}:
+        issue_verification = default_verification_status
+
     return IssueRecord(
         record_id=rec_id,
         inspection_key=str(row.get("inspection_key", "")),
         issue_category=str(row.get("issue_category", "")),
         issue_tag=str(row.get("issue_tag", "")),
         issue_severity=str(row.get("issue_severity", "Medium")),
-        verification_status=str(row.get("verification_status", "verified")),
+        verification_status=issue_verification,
         corrective_action_status=str(row.get("corrective_action_status")) if pd.notna(row.get("corrective_action_status")) and row.get("corrective_action_status") is not None else None,
         corrective_action_date=None,
         repeat_issue_count_90d=int(row.get("repeat_issue_count_90d", 0)) if pd.notna(row.get("repeat_issue_count_90d")) and row.get("repeat_issue_count_90d") is not None else 0,
-        publication_eligibility=str(row.get("publication_eligibility", "eligible")),
+        publication_eligibility=(
+            str(row.get("publication_eligibility"))
+            if pd.notna(row.get("publication_eligibility")) and row.get("publication_eligibility")
+            else default_publication_eligibility
+        ),
         canonical_category=canonical_cat,
         mapping_status=map_status,
     )
@@ -346,7 +415,7 @@ def get_restaurants():
 
             event = _dict_to_inspection_event(latest_insp)
             matching_issues = [
-                _dict_to_issue_record(i, cat_issues)
+                _dict_to_issue_record(i, cat_issues, event.verification_status, event.publication_eligibility)
                 for i in issues
                 if str(i.get("inspection_key", "")) == event.inspection_key
             ]
@@ -419,7 +488,7 @@ def get_restaurant_risk(restaurant_id: str):
     event = _dict_to_inspection_event(latest_insp)
 
     matching_issues = [
-        _dict_to_issue_record(i, cat_issues)
+        _dict_to_issue_record(i, cat_issues, event.verification_status, event.publication_eligibility)
         for i in issues
         if str(i.get("inspection_key", "")) == event.inspection_key
     ]
@@ -434,6 +503,12 @@ def get_restaurant_risk(restaurant_id: str):
         risk_level=assessment.risk_level.value,
         category_scores=assessment.category_scores,
         data_coverage_percent=assessment.data_coverage_percent,
+        assessment_status=assessment.assessment_status,
+        coverage_basis=assessment.coverage_basis,
+        mapped_issue_coverage_percent=assessment.mapped_issue_coverage_percent,
+        category_evidence=assessment.category_evidence,
+        inspection_age_days=assessment.inspection_age_days,
+        score_components=assessment.score_components,
         main_contributing_factors=assessment.main_contributing_factors,
         assessment_timestamp=assessment.assessment_timestamp.isoformat(),
         total_issues=assessment.total_issues,
@@ -481,7 +556,7 @@ def get_analytics_overview():
             latest_insp = sorted_insps[0]
             event = _dict_to_inspection_event(latest_insp)
             matching_issues = [
-                _dict_to_issue_record(i, cat_issues)
+                _dict_to_issue_record(i, cat_issues, event.verification_status, event.publication_eligibility)
                 for i in issues
                 if str(i.get("inspection_key", "")) == event.inspection_key
             ]
@@ -515,3 +590,54 @@ def get_analytics_overview():
         backend_mode=source,
         supabase_configured=supabase_active,
     )
+
+
+@app.post("/api/complaints", status_code=201)
+def create_complaint(payload: ComplaintCreate):
+    """Store a citizen report separately; reports never enter confirmed risk data."""
+    complaint_text = payload.complaint_text.strip()
+    if len(complaint_text) < 10:
+        raise HTTPException(status_code=422, detail="complaint_text must contain at least 10 non-whitespace characters")
+    branches, _ = fetch_branches_db()
+    if not any(str(branch.get("restaurant_id")) == payload.restaurant_id for branch in branches):
+        raise HTTPException(status_code=404, detail="Restaurant not found")
+    record = {
+        "complaint_id": str(uuid.uuid4()),
+        "restaurant_id": payload.restaurant_id,
+        "complaint_text": complaint_text,
+        "prediction": payload.prediction.dict() if payload.prediction else None,
+        "verification_status": "Under Review",
+        "included_in_risk_score": False,
+        "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    }
+    with _complaints_lock:
+        records = _read_complaints()
+        records.append(record)
+        _write_complaints(records)
+    return record
+
+
+@app.get("/api/complaints")
+def list_complaints(restaurant_id: Optional[str] = Query(default=None)):
+    with _complaints_lock:
+        records = _read_complaints()
+    if restaurant_id:
+        records = [record for record in records if record["restaurant_id"] == restaurant_id]
+    return records
+
+
+@app.get("/api/complaints/{complaint_id}")
+def get_complaint(complaint_id: str):
+    with _complaints_lock:
+        records = _read_complaints()
+    for record in records:
+        if record["complaint_id"] == complaint_id:
+            return record
+    raise HTTPException(status_code=404, detail="Complaint not found")
+
+
+@app.get("/api/restaurants/{restaurant_id}/complaints")
+def get_restaurant_complaints(restaurant_id: str):
+    with _complaints_lock:
+        records = _read_complaints()
+    return [record for record in records if record["restaurant_id"] == restaurant_id]

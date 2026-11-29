@@ -97,8 +97,8 @@ class RiskAssessment:
     restaurant_name: str
     overall_risk_score: float  # 0-100
     risk_level: RiskLevel
-    category_scores: Dict[str, float]  # category -> score 0-100
-    data_coverage_percent: float  # % of issues with mapped canonical categories
+    category_scores: Dict[str, Optional[float]]  # None means no verified evidence
+    data_coverage_percent: float  # % canonical categories with linked records
     main_contributing_factors: List[str]
     assessment_timestamp: datetime
     total_issues: int
@@ -106,6 +106,12 @@ class RiskAssessment:
     unmapped_issues: int
     verified_violations: int
     unverified_reports: int
+    assessment_status: str = "assessed"
+    coverage_basis: str = ""
+    mapped_issue_coverage_percent: float = 0.0
+    category_evidence: Dict[str, str] = field(default_factory=dict)
+    inspection_age_days: Optional[int] = None
+    score_components: Dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -164,14 +170,16 @@ def parse_verification_status(status: str) -> VerificationStatus:
 
 def is_publication_eligible(eligibility: str) -> bool:
     """Check if an issue is publication eligible."""
-    return eligibility.lower() != "do not publish as verified"
+    normalized = eligibility.strip().lower().replace("_", " ").replace("-", " ")
+    return not ("do not publish" in normalized or normalized in {"ineligible", "not eligible"})
 
 
 def has_corrective_action(corrective_action_status: Optional[str]) -> bool:
-    """Check if a corrective action was taken."""
+    """Return true only for a completed/verified corrective action."""
     if corrective_action_status is None:
         return False
-    return corrective_action_status.lower() not in ("none", "", "pending", "na")
+    normalized = corrective_action_status.strip().lower().replace("_", " ")
+    return normalized in {"complete", "completed", "verified", "closed", "resolved", "done"}
 
 
 def has_verified_violation(issue: IssueRecord) -> bool:
@@ -230,8 +238,7 @@ def calculate_recency_penalty(inspection_date: date, today: date = None) -> floa
     if today is None:
         today = date.today()
 
-    delta_days = (today - inspection_date).days
-    delta_years = delta_days / 365.25
+    delta_days = max(0, (today - inspection_date).days)
 
     if delta_days <= 90:
         return 0.0
@@ -275,6 +282,8 @@ def calculate_corrective_action_reduction(
     # Full -10 if corrective action within 3 months of inspection
     # Reduced -5 if corrective action > 3 months after inspection
     delta_days = (corrective_action_date - inspection_date).days
+    if delta_days < 0:
+        return 0.0
 
     if delta_days <= 90:
         return 10.0  # full reduction for recent corrective action
@@ -363,15 +372,12 @@ def compute_hygia_risk_score(
         (overall_score, overall_risk_level, category_scores, metadata)
 
     Formula:
-        HYGIA Score = Base + Severity + Repeat - CorrectiveAction + PublicationPenalty - RecencyPenalty
+        min(100, max(0, 25 + verified category contributions - inspection-age penalty))
 
-    Where:
-        - Base = 25 (minimum floor; missing data ≠ zero risk)
-        - Severity = sum of per-issue severity scores (verified only)
-        - Repeat = repeat issue bonus within 90 days
-        - CorrectiveAction = -10 if corrective action taken and verified
-        - PublicationPenalty = +10 if not publication eligible
-        - RecencyPenalty = penalty based on inspection age
+    Category contributions include severity, repeat bonus (capped at 20 overall),
+    publication eligibility penalty, and verified corrective-action reductions.
+    Inspection age is applied once to the overall score, not once per category.
+    Unverified, disputed, and unmapped reports do not increase confirmed risk.
     """
     if today is None:
         today = date.today()
@@ -383,16 +389,30 @@ def compute_hygia_risk_score(
             "total_issues": 0,
             "mapped_issues": 0,
             "unmapped_issues": 0,
+            "data_coverage_percent": 0.0,
+            "mapped_issue_coverage_percent": 0.0,
+            "data_coverage_basis": "No linked issue records; no canonical categories have issue evidence.",
+            "assessment_status": "insufficient_evidence",
+            "inspection_age_days": max(0, (today - inspection_date).days),
+            "score_components": {"baseline": 25.0, "verified_incident_contributions": 0.0, "recency_adjustment": 0.0, "uncapped_total": 25.0, "final_score": 25.0},
         }
 
     # Separate mapped vs unmapped issues
-    mapped_issues = [i for i in issues if i.canonical_category is not None]
-    unmapped_issues = [i for i in issues if i.canonical_category is None]
+    mapped_issues = [i for i in issues if i.canonical_category in CANONICAL_CATEGORIES]
+    unmapped_issues = [i for i in issues if i.canonical_category not in CANONICAL_CATEGORIES]
 
-    # Data coverage: % of issues with mapped canonical categories
+    # Mapping coverage is not overall evidence coverage. Report the share of
+    # canonical categories represented by source issue records; missing categories
+    # are explicitly not interpreted as safe.
     total_issues = len(issues)
     mapped_count = len(mapped_issues)
-    data_coverage = (mapped_count / total_issues * 100) if total_issues > 0 else 0
+    mapped_issue_coverage = (mapped_count / total_issues * 100) if total_issues > 0 else 0
+    represented_categories = {i.canonical_category for i in mapped_issues}
+    data_coverage = len(represented_categories) / len(CANONICAL_CATEGORIES) * 100
+    coverage_basis = (
+        f"{len(represented_categories)} of {len(CANONICAL_CATEGORIES)} canonical categories have linked issue records; "
+        "a category with no record is not evidence of safety."
+    )
 
     # ── 1. Severity component ────────────────────────────────────────────
     # Only count verified violations
@@ -405,10 +425,12 @@ def compute_hygia_risk_score(
     unverified_count = len(unverified_issues) + len(unmapped_issues)
 
     # ── 2. Repeat violations component ───────────────────────────────────
-    repeat_bonus = sum(
-        calculate_repeat_bonus(i.repeat_issue_count_90d, i.repeat_issue_count_90d > 0)
-        for i in mapped_issues
-    )
+    repeat_by_issue = {
+        i.record_id: calculate_repeat_bonus(i.repeat_issue_count_90d, i.repeat_issue_count_90d > 0)
+        for i in verified_issues
+    }
+    repeat_bonus_raw = sum(repeat_by_issue.values())
+    repeat_bonus = min(repeat_bonus_raw, 20.0)
 
     # ── 3. Corrective action reduction ───────────────────────────────────
     corrective_reduction = sum(
@@ -417,100 +439,74 @@ def compute_hygia_risk_score(
             i.corrective_action_date,
             inspection_date,
         )
-        for i in mapped_issues
+        for i in verified_issues
         if has_corrective_action(i.corrective_action_status)
     )
 
     # ── 4. Publication eligibility penalty ───────────────────────────────
     publication_penalty = sum(
         calculate_publication_penalty(i.publication_eligibility)
-        for i in mapped_issues
+        for i in verified_issues
     )
 
-    # ── 5. Recency penalty ───────────────────────────────────────────────
-    # Use the earliest inspection date for the recency calculation
-    # If multiple inspections, use the most recent one's date
-    # Actually, we should compute per-inspection and average, but for simplicity:
-    # use the inspection date from the first issue's inspection_key
-    # For now, we'll compute based on the inspection event date
-    # This will be passed in from the caller
+    # ── 5. Inspection-age adjustment, applied once per assessment ─────────
 
     recency_penalty = calculate_recency_penalty(inspection_date, today)
 
     # ── 6. Category-wise scores ──────────────────────────────────────────
-    category_scores: Dict[str, float] = {}
+    category_scores: Dict[str, Optional[float]] = {}
 
-    # Group verified issues by canonical category
+    # Keep absent and unverified categories distinct from verified zero risk.
     category_issues: Dict[str, List[IssueRecord]] = {}
+    category_evidence: Dict[str, str] = {}
+    for cat in CANONICAL_CATEGORIES:
+        observed = [i for i in mapped_issues if i.canonical_category == cat]
+        if any(has_verified_violation(i) for i in observed):
+            evidence_status = "verified"
+        elif observed:
+            evidence_status = "under_review"
+        else:
+            evidence_status = "no_records"
+        category_evidence[CONSUMER_CATEGORIES.get(cat, cat)] = evidence_status
+
     for i in verified_issues:
         cat = i.canonical_category or "Unmapped"
         if cat not in category_issues:
             category_issues[cat] = []
         category_issues[cat].append(i)
 
-    # Calculate score per category
+    # Calculate per-category verified contributions. Baseline and recency are
+    # global terms and are applied exactly once to the overall score.
+    verified_mapped_count = len(verified_issues)
+    effective_corrective_reduction = (corrective_reduction / max(verified_mapped_count, 1)) * 0.5
     for cat in CANONICAL_CATEGORIES:
         consumer_cat = CONSUMER_CATEGORIES.get(cat, cat)
         cat_issues = category_issues.get(cat, [])
         if cat_issues:
             cat_score = sum(calculate_severity_score(i) for i in cat_issues)
-            # Apply repeat and publication factors per category
-            cat_repeat = sum(
-                calculate_repeat_bonus(i.repeat_issue_count_90d, i.repeat_issue_count_90d > 0)
-                for i in cat_issues
-            )
+            cat_repeat_raw = sum(repeat_by_issue.get(i.record_id, 0.0) for i in cat_issues)
+            cat_repeat = cat_repeat_raw * repeat_bonus / repeat_bonus_raw if repeat_bonus_raw else 0.0
             cat_pub_penalty = sum(
                 calculate_publication_penalty(i.publication_eligibility)
                 for i in cat_issues
             )
-            cat_recency = calculate_recency_penalty(inspection_date, today)
-
-            # Category score = severity + repeat - corrective + pub_penalty - recency
-            # But we normalize to 0-100 range
-            raw_score = cat_score + cat_repeat - corrective_reduction / len(mapped_issues) * len(cat_issues) - cat_pub_penalty - cat_recency
+            category_corrective = effective_corrective_reduction * len(cat_issues) / max(verified_mapped_count, 1)
+            raw_score = cat_score + cat_repeat + cat_pub_penalty - category_corrective
             category_scores[consumer_cat] = max(0.0, min(100.0, raw_score))
         else:
-            category_scores[consumer_cat] = 0.0
+            category_scores[consumer_cat] = None
 
     # Add unmapped category if there are unmapped issues
     if unmapped_issues:
-        unmapped_score = sum(
-            calculate_severity_score(i) for i in unmapped_issues
-            if not has_verified_violation(i)
-        )
-        # Unmapped issues get a separate tracking; they don't get a canonical category score
-        category_scores[CONSUMER_CATEGORIES.get("Unmapped", "Unmapped Risks")] = max(0.0, min(100.0, unmapped_score))
+        # Unmapped records cannot be assigned to a risk category or increase
+        # confirmed category/overall scores until their mapping is reviewed.
+        unmapped_name = CONSUMER_CATEGORIES.get("Unmapped", "Unmapped Risks")
+        category_scores[unmapped_name] = None
+        category_evidence[unmapped_name] = "under_review"
 
-    # ── 7. Overall HYGIA risk score ──────────────────────────────────────
-    # Formula: Base(25) + Severity + Repeat - CorrectiveActionReduction + PublicationPenalty - RecencyPenalty
-    # But we need to be careful about double-counting recency (already per-inspection)
-
-    # Average the recency penalty (it's the same for all issues from same inspection)
-    # Actually, let's compute properly:
-    # - Severity: sum of verified issue severity scores
-    # - Repeat: sum of repeat bonuses
-    # - Corrective: average reduction across issues
-    # - Publication: sum of penalties
-    # - Recency: single penalty for this inspection
-
-    # Normalize the score to 0-100 range
-    # We weight each component to fit within 0-100
-
-    # Severity max potential: 45 (Critical) * total_issues
-    # Repeat max: 20
-    # Corrective min: 0, max: 10 per issue
-    # Publication max: 10 * total_issues
-    # Recency: 0-15
-
-    # Let's use a weighted formula that naturally caps at 100
-    raw_overall = (
-        25  # base floor
-        + severity_score  # severity component
-        + repeat_bonus  # repeat violations
-        - (corrective_reduction / max(mapped_count, 1)) * 0.5  # corrective action reduction (scaled)
-        + publication_penalty  # publication ineligibility penalty
-        - recency_penalty  # recency penalty
-    )
+    # ── 7. Overall score: baseline + category contributions - age ─────────
+    category_contribution_total = sum(score or 0.0 for score in category_scores.values())
+    raw_overall = 25.0 + category_contribution_total - recency_penalty
 
     # Clamp to 0-100
     overall_score = max(0.0, min(100.0, raw_overall))
@@ -529,13 +525,17 @@ def compute_hygia_risk_score(
     if publication_penalty > 0:
         factors.append(f"Publication ineligibility penalty ({publication_penalty:.1f} points)")
 
+    inspection_age_days = max(0, (today - inspection_date).days)
     if recency_penalty > 0:
-        factors.append(f"Old inspection ({recency_penalty:.0f} days ago)")
+        factors.append(f"Inspection age adjustment: -{recency_penalty:.0f} points ({inspection_age_days} days since inspection)")
 
     if corrective_reduction > 0:
         factors.append(f"Corrective action taken (-{corrective_reduction:.1f} points)")
 
-    if not factors:
+    assessment_status = "assessed" if verified_issues else "insufficient_evidence"
+    if not verified_issues:
+        factors.insert(0, "No verified incidents; available reports remain under review.")
+    elif not factors:
         factors.append("No significant risk factors identified")
 
     # ── 9. Metadata ──────────────────────────────────────────────────────
@@ -546,7 +546,20 @@ def compute_hygia_risk_score(
         "unmapped_issues": len(unmapped_issues),
         "verified_violations": len(verified_issues),
         "unverified_reports": unverified_count,
+        "repeat_bonus": repeat_bonus,
         "data_coverage_percent": round(data_coverage, 1),
+        "mapped_issue_coverage_percent": round(mapped_issue_coverage, 1),
+        "data_coverage_basis": coverage_basis,
+        "category_evidence": category_evidence,
+        "assessment_status": assessment_status,
+        "inspection_age_days": inspection_age_days,
+        "score_components": {
+            "baseline": 25.0,
+            "verified_incident_contributions": round(category_contribution_total, 1),
+            "recency_adjustment": -recency_penalty,
+            "uncapped_total": round(raw_overall, 1),
+            "final_score": round(overall_score, 1),
+        },
         "main_contributing_factors": factors,
         "calculation_timestamp": datetime.now().isoformat(),
     }
@@ -599,7 +612,7 @@ def assess_restaurant(
         restaurant_name=inspection.restaurant_name,
         overall_risk_score=round(overall_score, 1),
         risk_level=overall_level,
-        category_scores={k: round(v, 1) for k, v in category_scores.items()},
+        category_scores={k: round(v, 1) if v is not None else None for k, v in category_scores.items()},
         data_coverage_percent=round(data_coverage, 1),
         main_contributing_factors=main_factors,
         assessment_timestamp=datetime.now(),
@@ -608,6 +621,12 @@ def assess_restaurant(
         unmapped_issues=metadata.get("unmapped_issues", 0),
         verified_violations=verified_violations,
         unverified_reports=unverified_reports,
+        assessment_status=metadata.get("assessment_status", "assessed"),
+        coverage_basis=metadata.get("data_coverage_basis", ""),
+        mapped_issue_coverage_percent=metadata.get("mapped_issue_coverage_percent", 0.0),
+        category_evidence=metadata.get("category_evidence", {}),
+        inspection_age_days=metadata.get("inspection_age_days"),
+        score_components=metadata.get("score_components", {}),
     )
 
     return assessment
