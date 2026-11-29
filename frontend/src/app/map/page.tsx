@@ -1,4 +1,6 @@
-import { PageStub } from "@/components/PageStub";
-export default function Page() {
-  return <PageStub title="Food-safety map" description="Explore the neighbourhood on a map. This page is being built." />;
+import "leaflet/dist/leaflet.css";
+import { MapExplorer } from "./MapExplorer";
+
+export default function MapPage() {
+  return <MapExplorer />;
 }
